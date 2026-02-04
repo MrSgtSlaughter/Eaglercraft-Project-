@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Minecraft Mini Project: Ancient India Questline</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111c36;
+      --text: #e5e7eb;
+      --muted: #a3a3a3;
+      --accent: #60a5fa;
+      --good: #34d399;
+      --warn: #fbbf24;
+      --bad: #fb7185;
+      --border: rgba(255,255,255,.10);
+    }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 800px at 20% 0%, #172554, var(--bg));
+      color: var(--text);
+      line-height:1.45;
+      padding:24px;
+    }
+    header{
+      max-width: 980px;
+      margin: 0 auto 18px auto;
+      padding: 18px 18px 10px 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(17,28,54,.75);
+      backdrop-filter: blur(6px);
+    }
+    h1{ margin:0 0 6px 0; font-size: 22px; letter-spacing:.2px; }
+    .sub{ color: var(--muted); margin:0; }
+    .highlight-box{
+      margin: 12px 0;
+      padding: 12px;
+      border-left: 3px solid var(--accent);
+      background: rgba(96,165,250,.08);
+      border-radius: 6px;
+    }
+    .help-box{
+      margin: 12px 0;
+      padding: 12px;
+      border: 2px solid var(--good);
+      background: rgba(52,211,153,.08);
+      border-radius: 6px;
+    }
+    .grid{
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 14px;
+    }
+    .card{
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(17,28,54,.75);
+      padding: 14px;
+    }
+    h2{ margin: 0 0 10px 0; font-size: 16px; }
+    h3{ margin: 14px 0 8px 0; font-size: 14px; color: #dbeafe; }
+    h4{ margin: 10px 0 6px 0; font-size: 13px; color: #93c5fd; }
+    ul{ margin: 8px 0 0 18px; }
+    li{ margin: 6px 0; }
+    ol{ margin: 8px 0 0 18px; }
+    ol li{ margin: 4px 0; }
+    .pill{
+      display:inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(96,165,250,.12);
+      color: #cfe7ff;
+      font-size: 12px;
+      margin-right: 6px;
+      white-space: nowrap;
+    }
+    .req{
+      display:flex; gap:8px; flex-wrap:wrap;
+      margin: 8px 0 0 0;
+    }
+    .box{
+      width:100%;
+      min-height: 88px;
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px dashed rgba(255,255,255,.20);
+      background: rgba(15,23,42,.55);
+      color: var(--text);
+      resize: vertical;
+    }
+    .small{ min-height: 58px; }
+    .score{
+      display:grid;
+      grid-template-columns: 1fr 120px;
+      gap: 8px;
+      align-items: start;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    table{
+      width:100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    th, td{
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 8px;
+      vertical-align: top;
+    }
+    th{ text-align:left; background: rgba(96,165,250,.10); }
+    .note{ color: var(--muted); font-size: 13px; }
+    .tag-good{ color: var(--good); }
+    .tag-warn{ color: var(--warn); }
+    .tag-bad{ color: var(--bad); }
+    .footer{
+      max-width: 980px;
+      margin: 14px auto 0 auto;
+      color: var(--muted);
+      font-size: 12px;
+      text-align:center;
+    }
+    .submission-card{
+      background: rgba(96,165,250,.05);
+      border: 2px solid var(--accent);
+      padding: 14px;
+      border-radius: 12px;
+      margin: 12px 0;
+    }
+    .step-num{
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--bg);
+      text-align: center;
+      line-height: 24px;
+      font-weight: bold;
+      font-size: 13px;
+      margin-right: 6px;
+    }
+    .form-group{
+      margin: 12px 0;
+    }
+    .form-group label{
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      font-size: 14px;
+    }
+    .form-group input{
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(15,23,42,.55);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .submit-btn{
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    .submit-btn:hover{
+      background: #7cb5ff;
+    }
+    .submit-btn:disabled{
+      background: var(--muted);
+      cursor: not-allowed;
+    }
+    .status-msg{
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 10px;
+      display: none;
+    }
+    .status-msg.success{
+      background: rgba(52,211,153,.2);
+      border: 1px solid var(--good);
+      color: var(--good);
+      display: block;
+    }
+    .status-msg.error{
+      background: rgba(251,113,133,.2);
+      border: 1px solid var(--bad);
+      color: var(--bad);
+      display: block;
+    }
+    code{
+      background: rgba(255,255,255,.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+    }
+    /* Accessibility Toolbar */
+    .accessibility-toolbar{
+      max-width: 980px;
+      margin: 0 auto 14px auto;
+      padding: 14px;
+      border: 2px solid var(--good);
+      border-radius: 14px;
+      background: rgba(52,211,153,.08);
+    }
+    .accessibility-toolbar h3{
+      margin: 0 0 10px 0;
+      font-size: 15px;
+      color: var(--good);
+    }
+    .accessibility-controls{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+    .accessibility-btn{
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(15,23,42,.55);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+    .accessibility-btn:hover{
+      background: rgba(96,165,250,.2);
+      border-color: var(--accent);
+    }
+    .accessibility-btn.active{
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+    /* Dyslexia Font */
+    body.dyslexia-font{
+      font-family: 'Comic Sans MS', 'OpenDyslexic', cursive, sans-serif;
+    }
+    /* Line Spacing */
+    body.line-spacing-normal{ line-height: 1.45; }
+    body.line-spacing-medium{ line-height: 1.8; }
+    body.line-spacing-large{ line-height: 2.2; }
+    /* Letter Spacing */
+    body.letter-spacing-normal{ letter-spacing: normal; }
+    body.letter-spacing-medium{ letter-spacing: 0.05em; }
+    body.letter-spacing-large{ letter-spacing: 0.1em; }
+    @media (max-width: 880px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🏛️ Minecraft Mini Project: Ancient India Questline</h1>
+  <p class="sub">Build evidence-based structures in Minecraft and complete writing tasks that connect to your Ancient India readings. Screenshots + written responses prove your learning!</p>
+  
+  <div class="highlight-box">
+    <strong>⏱️ Timeline:</strong> 2-3 class days<br>
+    <strong>🎮 Platform:</strong> Minecraft Education Edition or Bedrock (Chromebook compatible)<br>
+    <strong>📸 Proof:</strong> Screenshots uploaded to Google Drive with "Anyone with link" permissions<br>
+    <strong>✍️ Writing:</strong> Evidence-based responses typed in separate Google Doc
+  </div>
+</header>
+
+<!-- ACCESSIBILITY TOOLBAR -->
+<div class="accessibility-toolbar">
+  <h3>♿ Helpful Tools (Accessibility)</h3>
+  <div class="accessibility-controls">
+    <button type="button" class="accessibility-btn" id="dyslexiaToggle">
+      📖 Dyslexia-Friendly Font
+    </button>
+    <button type="button" class="accessibility-btn active" id="lineSpacingNormal">
+      📏 Line Spacing: Normal
+    </button>
+    <button type="button" class="accessibility-btn" id="lineSpacingMedium">
+      📏 Line Spacing: Medium
+    </button>
+    <button type="button" class="accessibility-btn" id="lineSpacingLarge">
+      📏 Line Spacing: Large
+    </button>
+    <button type="button" class="accessibility-btn active" id="letterSpacingNormal">
+      🔤 Letter Spacing: Normal
+    </button>
+    <button type="button" class="accessibility-btn" id="letterSpacingMedium">
+      🔤 Letter Spacing: Medium
+    </button>
+    <button type="button" class="accessibility-btn" id="letterSpacingLarge">
+      🔤 Letter Spacing: Large
+    </button>
+  </div>
+</div>
+
+<!-- HOW TO PLACE SIGNS - CHROMEBOOK INSTRUCTIONS -->
+<div style="max-width: 980px; margin: 0 auto 14px auto;">
+  <div class="help-box">
+    <h3 style="margin-top: 0;">🪧 HOW TO PLACE SIGNS (Chromebook Users)</h3>
+    
+    <h4>Step 1: Get a Sign</h4>
+    <ul style="margin-bottom: 12px;">
+      <li><strong>Creative Mode:</strong> Press <code>E</code> to open inventory → Search "sign" → Drag to hotbar</li>
+      <li><strong>Survival Mode:</strong> Craft sign with 6 planks + 1 stick at crafting table</li>
+    </ul>
+
+    <h4>Step 2: Place the Sign</h4>
+    <ol>
+      <li>Select the sign in your hotbar (press number key 1-9)</li>
+      <li>Look at a block where you want the sign</li>
+      <li><strong>Click (tap trackpad)</strong> to place it on the block</li>
+      <li>A text box will pop up automatically</li>
+    </ol>
+
+    <h4>Step 3: Type Your Message</h4>
+    <ul>
+      <li>Type your message (e.g., "Indus River System")</li>
+      <li>Press <strong>Enter</strong> to go to next line (signs have 4 lines)</li>
+      <li>Click <strong>"Done"</strong> button or press <strong>Esc</strong> when finished</li>
+    </ul>
+
+    <h4>Step 4: Edit a Sign Later</h4>
+    <ul>
+      <li>Right-click the sign (two-finger tap on trackpad) to edit it again</li>
+      <li>Or break it and place a new one</li>
+    </ul>
+
+    <p style="margin: 8px 0 0 0; color: var(--warn);"><strong>💡 Tip:</strong> Place signs on walls, fences, or posts so they're easy to read in screenshots!</p>
+  </div>
+</div>
+
+<div class="grid">
+
+  <!-- LEFT: QUESTLINE -->
+  <section class="card">
+    <h2>Part A — Build Questline (Minecraft)</h2>
+    <p class="note"><span class="pill">Mode</span>Teacher chooses: Creative (faster) or Survival (harder). <span class="pill">Deliverable</span>Each build needs signs with labels + 1 screenshot per quest uploaded to Drive.</p>
+
+    <h3>Quest 1: River System Starter Base (Indus Valley)</h3>
+    <div class="req">
+      <span class="pill">Concept: river system</span>
+      <span class="pill">Concept: flooding & fertile soil</span>
+      <span class="pill">Concept: irrigation</span>
+    </div>
+    <ul>
+      <li>Find or create a river in your Minecraft world.</li>
+      <li>Build a small farming village with <b>wheat/carrot/potato farms</b> along the river.</li>
+      <li>Create <b>2 irrigation channels</b> using water buckets to move river water to your fields.</li>
+      <li><b>Place signs:</b> "Indus River System" and label your <b>main river</b> + <b>tributary</b> (dig a small side canal if needed).</li>
+    </ul>
+    <textarea class="box small" placeholder="📝 Short response (3–5 sentences): How did rivers help early Indian civilizations grow food and cities? Use at least 2 details from the text."></textarea>
+
+    <h3>Quest 2: City Planning Challenge (Harappa/Mohenjo-Daro)</h3>
+    <div class="req">
+      <span class="pill">Grid streets</span>
+      <span class="pill">Sewer system</span>
+      <span class="pill">Bathrooms/toilets</span>
+      <span class="pill">City walls</span>
+    </div>
+    <ul>
+      <li>Build a <b>mini city</b> with <b>grid-pattern streets</b> (use cobblestone/stone brick paths at right angles).</li>
+      <li>Add a <b>city wall</b> around your settlement (stone brick or cobblestone).</li>
+      <li>Build <b>3 houses</b>, each with:
+        <ul>
+          <li>A "bathroom" room (use cauldrons/water source blocks)</li>
+          <li>A water channel leading to a <b>brick-lined sewer trench</b> under/beside the street</li>
+        </ul>
+      </li>
+      <li>Add 1 "trash chute": hopper system or hole leading to a chest labeled "waste collection".</li>
+      <li><b>Place signs:</b> Label each house, the sewer system, and the city wall.</li>
+    </ul>
+    <textarea class="box" placeholder="📝 Evidence check: List 4 achievements of Indus Valley cities from the text. For each, name where it appears in your build (e.g., 'Achievement: sewer system → my brick trench behind House 2')."></textarea>
+
+    <h3>Quest 3: Granary + Surplus Economy</h3>
+    <div class="req">
+      <span class="pill">Granary</span>
+      <span class="pill">Surplus crops</span>
+      <span class="pill">Food supports cities</span>
+    </div>
+    <ul>
+      <li>Build a <b>granary building</b> (storage warehouse) using wood/brick.</li>
+      <li>Fill at least <b>6 chests</b> with "grain" substitutes (wheat, bread, hay bales) to show <b>surplus</b>.</li>
+      <li><b>Place sign:</b> "Surplus supports city growth."</li>
+    </ul>
+    <textarea class="box small" placeholder="📝 Cause/effect: Explain how surplus food helped cities grow. Use a direct idea from the text (populations grew, towns/cities formed, governments formed)."></textarea>
+
+    <h3>Quest 4: Trade Route Market + Seals + Weights</h3>
+    <div class="req">
+      <span class="pill">Trade</span>
+      <span class="pill">Stone seals</span>
+      <span class="pill">Weights/measures (base 10)</span>
+      <span class="pill">Connections to Mesopotamia</span>
+    </div>
+    <ul>
+      <li>Build a <b>market area</b> with 3 trade stalls selling:
+        <ul>
+          <li><b>Cotton cloth</b> (white/light gray wool)</li>
+          <li><b>Jewelry</b> (gold/emerald/diamond items in item frames)</li>
+          <li><b>Teak wood</b> (dark oak logs/planks)</li>
+        </ul>
+      </li>
+      <li>Create a "seal office" with item frames + signs labeled <b>"SEAL - Official Stamp"</b>.</li>
+      <li>Create a "weights station" with signs showing <b>10-unit multiples: 10 / 20 / 30 / 40</b>.</li>
+      <li><b>Place sign:</b> "Trade spread ideas to Mesopotamia."</li>
+    </ul>
+    <textarea class="box" placeholder="📝 Short response (4–6 sentences): How did the Indus Valley environment and technology support trade? Include: resources, seals, and accurate weights/measures."></textarea>
+
+    <h3>Quest 5: Citadel Mystery Zone (Government/Religion Unknown)</h3>
+    <div class="req">
+      <span class="pill">Citadel</span>
+      <span class="pill">Evidence limits</span>
+      <span class="pill">Mystery of rulers/religion</span>
+    </div>
+    <ul>
+      <li>Build a raised <b>citadel</b> on a stone brick platform with walls.</li>
+      <li>Inside, create <b>two separate rooms</b> with theory signs:
+        <ul>
+          <li><b>Theory A sign:</b> "Government Center - organized planning"</li>
+          <li><b>Theory B sign:</b> "Religious Ceremonies - spiritual gatherings"</li>
+        </ul>
+      </li>
+      <li><b>Place sign outside:</b> "No royal tombs/statues found → uncertain about rulers."</li>
+    </ul>
+    <textarea class="box" placeholder="📝 Claim + evidence: Choose Theory A or B. Make a claim and support it using ONLY what the text says (planning, weights/measures, citadels, missing royal tombs/statues, lack of temples, debated Hinduism links)."></textarea>
+
+    <h3>Quest 6: Monsoon Disaster + Recovery</h3>
+    <div class="req">
+      <span class="pill">Monsoon (wet/dry)</span>
+      <span class="pill">Agriculture risk</span>
+    </div>
+    <ul>
+      <li>Create a "monsoon demonstration" area with two sections:
+        <ul>
+          <li><b>Dry season sign:</b> "Little rain" → show dried crops (dead bushes/coarse dirt)</li>
+          <li><b>Wet season sign:</b> "Heavy rains" → show healthy crops (wheat/carrots)</li>
+        </ul>
+      </li>
+      <li>Optional: use water bucket + redstone to create a "flooding" effect.</li>
+    </ul>
+    <textarea class="box small" placeholder="📝 Explain: Why were monsoons both helpful and dangerous for Indian agriculture? Use the text's ideas about timing and crop failure."></textarea>
+
+    <h3>Quest 7 (Extension): Maurya Empire Control System</h3>
+    <div class="req">
+      <span class="pill">Provinces</span>
+      <span class="pill">Bureaucracy</span>
+      <span class="pill">Taxes</span>
+      <span class="pill">Spies</span>
+    </div>
+    <ul>
+      <li>Build a "capital city" building.</li>
+      <li>Place signs marking <b>4 regions</b> (North/South/East/West) with <b>2 provinces each</b> (use colored banners or signs).</li>
+      <li>Create a "tax office" with sign: <b>"Tax System: 25% crop tax + sales tax."</b></li>
+      <li>Create a "spy network board" with 5 signs labeled <b>"Spy Report #1–#5"</b>.</li>
+    </ul>
+    <textarea class="box" placeholder="📝 Short response (5–7 sentences): How did Chandragupta rule such a huge empire? Include provinces, bureaucracy, taxes, and spies."></textarea>
+
+    <h3>Quest 8 (Extension): Asoka's Moral Law + Pillar Messages</h3>
+    <div class="req">
+      <span class="pill">Ahimsa</span>
+      <span class="pill">Tolerance</span>
+      <span class="pill">Well-being</span>
+      <span class="pill">Stone pillars</span>
+    </div>
+    <ul>
+      <li>Build <b>3 stone pillars</b> spread across your Minecraft world (use stone brick/quartz pillars).</li>
+      <li>Each pillar must have a sign with one principle:
+        <ul>
+          <li><b>Pillar 1 sign:</b> "Ahimsa - do no harm to people or animals"</li>
+          <li><b>Pillar 2 sign:</b> "Tolerance - respect all beliefs and customs"</li>
+          <li><b>Pillar 3 sign:</b> "Well-being - roads, wells, hospitals for all"</li>
+        </ul>
+      </li>
+    </ul>
+    <textarea class="box small" placeholder="📝 Pick ONE Asoka policy. Explain how it might improve life for people in the empire, based on the text (trade, safety, hospitals, roads, wells, moral behavior)."></textarea>
+  </section>
+
+  <!-- RIGHT: SUBMISSION + REQUIREMENTS -->
+  <aside class="card">
+    <h2>📸 Screenshot Instructions (Chromebook)</h2>
+    
+    <div class="submission-card">
+      <h3 style="margin-top:0;">Taking Screenshots on Chromebook</h3>
+      <p><strong>Method 1 (Full Screen):</strong><br>
+      Press <code>Ctrl + Show Windows key</code> (the key with rectangles □□)<br>
+      <em>Screenshot saves to "Downloads" folder</em></p>
+      
+      <p><strong>Method 2 (Partial Screen - RECOMMENDED):</strong><br>
+      Press <code>Ctrl + Shift + Show Windows key</code><br>
+      Click and drag to select your build area<br>
+      <em>Shows only your build without extra screen clutter!</em></p>
+    </div>
+
+    <h3>📤 Uploading to Google Drive</h3>
+    <ol>
+      <li>Open Google Drive in Chrome</li>
+      <li>Create a new folder: <strong>"Ancient India Minecraft - [Your Name]"</strong></li>
+      <li>Click "New" → "File upload" → Select all screenshots from Downloads</li>
+      <li>Name screenshots clearly:
+        <ul style="font-size: 12px; margin-top: 4px;">
+          <li>Quest1_RiverSystem.png</li>
+          <li>Quest2_CityPlanning.png</li>
+          <li>Quest3_Granary.png</li>
+          <li>(etc.)</li>
+        </ul>
+      </li>
+      <li><strong>IMPORTANT:</strong> Right-click folder → "Share" → Change to <strong>"Anyone with the link"</strong> can view</li>
+      <li>Click "Copy link"</li>
+      <li>Paste the link in the submission form below ⬇️</li>
+    </ol>
+
+    <h2 style="margin-top: 20px;">📋 Submit Your Project</h2>
+    
+    <form id="submissionForm">
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+        <div class="form-group" style="margin: 0;">
+          <label for="firstName">First Name *</label>
+          <input type="text" id="firstName" name="firstName" required placeholder="First Name">
+        </div>
+
+        <div class="form-group" style="margin: 0;">
+          <label for="lastName">Last Name *</label>
+          <input type="text" id="lastName" name="lastName" required placeholder="Last Name">
+        </div>
+
+        <div class="form-group" style="margin: 0;">
+          <label for="period">Class Hour *</label>
+          <select id="period" name="period" required style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: rgba(15,23,42,.55); color: var(--text); font-size: 14px;">
+            <option value="">-- Select Hour --</option>
+            <option value="1st Hour">1st Hour</option>
+            <option value="2nd Hour">2nd Hour</option>
+            <option value="5th Hour">5th Hour</option>
+            <option value="6th Hour">6th Hour</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="driveLink">Google Drive Folder Link *</label>
+        <input type="url" id="driveLink" name="driveLink" required placeholder="https://drive.google.com/...">
+      </div>
+
+      <div class="form-group">
+        <label for="writingDocLink">Writing Responses Google Doc Link (Optional)</label>
+        <input type="url" id="writingDocLink" name="writingDocLink" placeholder="https://docs.google.com/...">
+      </div>
+
+      <div class="form-group">
+        <label for="questsCompleted">Quests Completed (1-8)</label>
+        <input type="text" id="questsCompleted" name="questsCompleted" placeholder="e.g., 1, 2, 3, 4, 5, 6">
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Submit Project</button>
+      
+      <div id="statusMsg" class="status-msg"></div>
+    </form>
+
+    <h2 style="margin-top: 20px;">Part B — Requirements Checklist</h2>
+    <ul>
+      <li><b>Minimum builds:</b> Quests 1–6 (Extensions 7–8 optional unless assigned)</li>
+      <li><b>Screenshots:</b> 1 clear screenshot per quest showing signs/labels (6 total minimum)</li>
+      <li><b>Text evidence:</b> Every written answer must include <b>at least 2 details</b> from your reading</li>
+      <li><b>Vocabulary:</b> Use at least 6 terms correctly in your answers:
+        <div style="margin-top: 6px;">
+          <span class="pill">subcontinent</span>
+          <span class="pill">river system</span>
+          <span class="pill">monsoon</span>
+          <span class="pill">granary</span>
+          <span class="pill">citadel</span>
+          <span class="pill">evidence</span>
+          <span class="pill">achievement</span>
+        </div>
+      </li>
+    </ul>
+
+    <h3>Part C — Quick Map Task (In-Game)</h3>
+    <ul>
+      <li>Create 3 signposts in your world:
+        <ul>
+          <li><b>"Himalayas/Hindu Kush Barrier"</b></li>
+          <li><b>"Indus Region"</b></li>
+          <li><b>"Ganges Plain"</b></li>
+        </ul>
+      </li>
+      <li>Write 2 sentences in your Google Doc about geography's role.</li>
+    </ul>
+
+    <h3>Part D — Rubric</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Points</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Build Accuracy</b><br><span class="note">Correct features: irrigation, grid streets, sewers, granary, trade+seals, citadel, monsoon zones.</span></td>
+          <td>40</td>
+        </tr>
+        <tr>
+          <td><b>Evidence-Based Writing</b><br><span class="note">Uses text details; explains cause/effect; no random guesses.</span></td>
+          <td>30</td>
+        </tr>
+        <tr>
+          <td><b>Vocabulary Use</b><br><span class="note">At least 6 vocab words used correctly in context.</span></td>
+          <td>10</td>
+        </tr>
+        <tr>
+          <td><b>Organization & Labels</b><br><span class="note">Signs/labels present; screenshots clearly show proof.</span></td>
+          <td>10</td>
+        </tr>
+        <tr>
+          <td><b>Craftsmanship</b><br><span class="note">Clear layout, effort, completeness, Drive link works.</span></td>
+          <td>10</td>
+        </tr>
+      </tbody>
+    </table>
+  </aside>
+
+</div>
+
+<div class="footer">
+  💡 <strong>Teacher Tip:</strong> Check the Google Sheet for automatic submission tracking!<br>
+  🎯 <strong>Pacing:</strong> Day 1 = Quests 1–3 | Day 2 = Quests 4–6 | Day 3 = Extensions + final submissions
+</div>
+
+<script>
+// ===== ACCESSIBILITY CONTROLS =====
+// Dyslexia Font Toggle
+document.getElementById('dyslexiaToggle').addEventListener('click', function() {
+  document.body.classList.toggle('dyslexia-font');
+  this.classList.toggle('active');
+});
+
+// Line Spacing Controls
+const lineSpacingButtons = {
+  'lineSpacingNormal': 'line-spacing-normal',
+  'lineSpacingMedium': 'line-spacing-medium',
+  'lineSpacingLarge': 'line-spacing-large'
+};
+
+Object.keys(lineSpacingButtons).forEach(buttonId => {
+  document.getElementById(buttonId).addEventListener('click', function() {
+    // Remove all line spacing classes
+    Object.values(lineSpacingButtons).forEach(className => {
+      document.body.classList.remove(className);
+    });
+    // Remove active from all buttons
+    Object.keys(lineSpacingButtons).forEach(id => {
+      document.getElementById(id).classList.remove('active');
+    });
+    // Add selected class and activate button
+    document.body.classList.add(lineSpacingButtons[buttonId]);
+    this.classList.add('active');
+  });
+});
+
+// Letter Spacing Controls
+const letterSpacingButtons = {
+  'letterSpacingNormal': 'letter-spacing-normal',
+  'letterSpacingMedium': 'letter-spacing-medium',
+  'letterSpacingLarge': 'letter-spacing-large'
+};
+
+Object.keys(letterSpacingButtons).forEach(buttonId => {
+  document.getElementById(buttonId).addEventListener('click', function() {
+    // Remove all letter spacing classes
+    Object.values(letterSpacingButtons).forEach(className => {
+      document.body.classList.remove(className);
+    });
+    // Remove active from all buttons
+    Object.keys(letterSpacingButtons).forEach(id => {
+      document.getElementById(id).classList.remove('active');
+    });
+    // Add selected class and activate button
+    document.body.classList.add(letterSpacingButtons[buttonId]);
+    this.classList.add('active');
+  });
+});
+
+// ===== FORM SUBMISSION =====
+// REPLACE THIS WITH YOUR ACTUAL GOOGLE APPS SCRIPT WEB APP URL
+const SCRIPT_URL = 'YOUR_SCRIPT_URL_HERE';
+
+document.getElementById('submissionForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  
+  const submitBtn = document.getElementById('submitBtn');
+  const statusMsg = document.getElementById('statusMsg');
+  
+  // Disable button
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitting...';
+  
+  // Get form data
+  const formData = {
+    firstName: document.getElementById('firstName').value,
+    lastName: document.getElementById('lastName').value,
+    period: document.getElementById('period').value,
+    driveLink: document.getElementById('driveLink').value,
+    writingDocLink: document.getElementById('writingDocLink').value || 'Not provided',
+    questsCompleted: document.getElementById('questsCompleted').value || 'Not specified',
+    timestamp: new Date().toLocaleString()
+  };
+  
+  try {
+    const response = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(formData)
+    });
+    
+    // Show success message
+    statusMsg.className = 'status-msg success';
+    statusMsg.textContent = '✅ Project submitted successfully! You can close this page.';
+    
+    // Reset form
+    document.getElementById('submissionForm').reset();
+    
+  } catch (error) {
+    // Show error message
+    statusMsg.className = 'status-msg error';
+    statusMsg.textContent = '❌ Submission failed. Please copy your Drive link and share it with your teacher directly.';
+  } finally {
+    // Re-enable button
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit Project';
+  }
+});
+</script>
+
+</body>
+</html>
